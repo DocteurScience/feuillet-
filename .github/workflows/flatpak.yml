@@ -8,7 +8,7 @@ on:
   workflow_call:
   push:
     branches: [main]
-    paths: ['io.github.DocteurScience.Feuillet.yml', '.github/workflows/flatpak.yml']
+    paths: ['io.github.DocteurScience.Feuillet.yml', 'tools/**', '.github/workflows/flatpak.yml']
 
 permissions:
   contents: read

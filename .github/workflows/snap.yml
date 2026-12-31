@@ -36,8 +36,12 @@ jobs:
           sudo apt-get install -y -qq xvfb xdotool imagemagick dbus-x11
           sudo snap install --dangerous ./Feuillet-*.snap
           snap connections feuillet
-          mkdir -p "$HOME/xdg" && chmod 700 "$HOME/xdg"
-          xvfb-run -a -s "-screen 0 1280x900x24" dbus-run-session tools/smoke.sh "$PWD/snap.png" snap run feuillet || { sudo journalctl -n 80 --no-pager | grep -i 'feuillet\|apparmor' || true; exit 1; }
+          # snap ne lance rien sans une vraie session systemd de l'utilisateur.
+          sudo loginctl enable-linger "$USER"
+          export XDG_RUNTIME_DIR="/run/user/$(id -u)"
+          export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
+          for _ in $(seq 20); do [ -S "$XDG_RUNTIME_DIR/bus" ] && break; sleep 1; done
+          xvfb-run -a -s "-screen 0 1280x900x24" tools/smoke.sh "$PWD/snap.png" snap run feuillet || { sudo journalctl -n 200 --no-pager | grep -i 'feuillet' | grep -i 'denied\|error' || true; exit 1; }
       - uses: actions/upload-artifact@v7
         with:
           path: "Feuillet-*.snap"
