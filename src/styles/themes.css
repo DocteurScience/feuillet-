@@ -1,22 +1,32 @@
-/* Couleurs. Un thème = un bloc de variables ; custom.css (dossier de réglages) peut les remplacer. */
+/* Couleurs : un cahier, son encre et sa marge rouge.
+   Un thème = un bloc de variables ; custom.css (dossier de réglages) peut les remplacer. */
 :root, [data-theme="paper"] {
   color-scheme: light;
-  --bg: #fdfcf9; --text: #26292b; --muted: #6d7275; --faint: #a3a7a6; --line: #e2dfd6;
-  --panel: #f4f2ec; --hover: #e9e6dc; --accent: #1f6a70; --accent-text: #ffffff; --danger: #b13a24;
-  --code-bg: #f3f1ea; --mark: #fbe59a; --selection: #cfe3e2; --shadow: 0 8px 28px rgb(40 38 30 / .16);
-  --k: #8a3b7f; --s: #3f7031; --n: #a65313; --c: #7b7f78; --f: #1d5f9e; --t: #1f6a70;
+  --bg: #ffffff; --text: #20222e; --muted: #626678; --faint: #8b8fa5; --line: #dfe1ec;
+  --panel: #f1f2f9; --hover: #e2e4f3; --raised: #ffffff; --accent: #3d3fae; --accent-text: #ffffff; --danger: #b3263a;
+  --heading: #2c2e8c; --margin: #ee9aa3;
+  --code-bg: #f4f5fb; --mark: #ffe98f; --selection: #d5d8f6; --shadow: 0 10px 32px rgb(32 34 80 / .18);
+  --k: #8a2f86; --s: #2f6f3d; --n: #a4470f; --c: #73778c; --f: #1f5fa8; --t: #1d6c78;
+  --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 [data-theme="sepia"] {
-  --bg: #f6eddb; --text: #42352a; --muted: #7a6854; --faint: #ad9b82; --line: #e0d2b8;
-  --panel: #eee2cb; --hover: #e4d5b8; --accent: #8c4a1f; --code-bg: #eee2cb; --mark: #f5d67b; --selection: #e2cda5;
+  --bg: #f8f0e0; --text: #3d3128; --muted: #735f4b; --faint: #9c8a72; --line: #e1d3b9;
+  --panel: #eee3cc; --hover: #e3d5b8; --raised: #f8f0e0; --accent: #7a3f1c; --heading: #63301a; --margin: #dc8f80;
+  --code-bg: #f0e6d0; --mark: #f5d67b; --selection: #e4d0a8; --shadow: 0 10px 32px rgb(80 55 25 / .2);
 }
 [data-theme="night"] {
   color-scheme: dark;
-  --bg: #1d2123; --text: #d9d8d2; --muted: #9a9f9f; --faint: #676d6e; --line: #343a3c;
-  --panel: #171a1c; --hover: #2a3032; --accent: #6fbdc0; --accent-text: #12201f; --danger: #ef8a74;
-  --code-bg: #262b2d; --mark: #6a5a1c; --selection: #2f4d50; --shadow: 0 8px 28px rgb(0 0 0 / .5);
-  --k: #d499cb; --s: #a3c98f; --n: #e0a871; --c: #858b8a; --f: #8db9e6; --t: #7fc4c6;
+  --bg: #181926; --text: #dcddea; --muted: #9a9cb4; --faint: #74779a; --line: #33354c;
+  --panel: #12131d; --hover: #262840; --raised: #262840; --accent: #a9b0ff; --accent-text: #181926; --danger: #ff8d92;
+  --heading: #c3c8ff; --margin: #8c4a57;
+  --code-bg: #202233; --mark: #665a1e; --selection: #363a68; --shadow: 0 10px 32px rgb(0 0 0 / .55);
+  --k: #dc9fd8; --s: #9fd0a4; --n: #eab07f; --c: #8b8ea8; --f: #92bdf5; --t: #82c9d2;
+  --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23181926' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
-:root { --ui: system-ui, "Cantarell", "Ubuntu", "Noto Sans", sans-serif; --mono: "JetBrains Mono", "Cascadia Code", "Source Code Pro", "Ubuntu Mono", "DejaVu Sans Mono", monospace; --body: var(--ui); }
-[data-font="serif"] { --body: "Source Serif 4", "Noto Serif", "Libertinus Serif", "DejaVu Serif", Georgia, serif; }
+:root {
+  --sans: "Hanken Grotesk Variable", system-ui, "Cantarell", "Ubuntu", "Noto Sans", sans-serif;
+  --ui: var(--sans); --body: var(--sans);
+  --mono: "JetBrains Mono Variable", "Source Code Pro", "Ubuntu Mono", "DejaVu Sans Mono", monospace;
+}
+[data-font="serif"] { --body: "Literata Variable", "Noto Serif", "DejaVu Serif", Georgia, serif; }
 [data-font="mono"] { --body: var(--mono); }

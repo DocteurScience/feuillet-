@@ -1,5 +1,12 @@
 # Versions
 
+## À venir
+
+- Nouvelle apparence « cahier » : page blanche, encre violette, marge rouge, dans les trois thèmes et dans l'export.
+- Polices Literata, Hanken Grotesk et JetBrains Mono fournies avec l'application (licence OFL).
+- Les `#` d'un titre s'affichent dans la marge : le titre ne bouge plus quand le curseur y entre.
+- Espacement plus régulier entre les blocs, nouvelle icône.
+
 ## 0.1.0
 
 Première version.
