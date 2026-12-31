@@ -1,5 +1,12 @@
 # Versions
 
+## À venir
+
+- Nouvelle apparence en cartes, inspirée de Material Design : surfaces arrondies, accent bleu, dans les trois thèmes et l'export.
+- Polices Inter, Literata et JetBrains Mono fournies avec l'application (licence OFL).
+- Les `#` d'un titre s'affichent dans la marge : le titre ne bouge plus quand le curseur y entre.
+- Espacement plus régulier entre les blocs, nouvelle icône.
+
 ## 0.1.0
 
 Première version.

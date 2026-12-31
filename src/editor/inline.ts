@@ -92,8 +92,12 @@ function build(view: EditorView): DecorationSet {
             const setext = ref.node.parent!.name[0] === "S";
             const active = setext ? touches(state, ref.node.parent!.from, to) : lineTouched(from);
             if (setext) addLine(doc.lineAt(from).from, "md-setext");
-            if (active) mark("md-syntax", from, to);
-            else if (setext) conceal(from, to);
+            if (active) {
+              // Le « ## » se place dans la marge : le titre ne bouge pas quand le curseur y entre.
+              const hang = !setext && from === ref.node.parent!.from && doc.sliceString(to, to + 1) === " ";
+              if (hang) mark("md-syntax md-hang", from, to + 1, { style: `--n:${to - from + 1}` });
+              else mark("md-syntax", from, to);
+            } else if (setext) conceal(from, to);
             else {
               const l = doc.lineAt(from);
               const opening = from === ref.node.parent!.from;
@@ -163,6 +167,10 @@ function build(view: EditorView): DecorationSet {
           case "Blockquote": {
             const depth = Math.min(3, count(ref.node, "Blockquote"));
             eachLine(from, to, (l) => addLine(l, `md-quote md-quote${depth}`));
+            if (depth === 1) {
+              if (from >= range.from) addLine(doc.lineAt(from).from, "md-quote-first");
+              if (to <= range.to) addLine(doc.lineAt(to).from, "md-quote-last");
+            }
             return;
           }
           case "QuoteMark":
@@ -221,6 +229,14 @@ function build(view: EditorView): DecorationSet {
         }
       },
     });
+  }
+
+  // Une ligne vide entre deux blocs est un simple interligne ; la dernière garde sa hauteur, on va y écrire.
+  for (const { from, to } of view.visibleRanges) {
+    for (let l = doc.lineAt(from); ; l = doc.line(l.number + 1)) {
+      if (!l.text.trim() && !lineCls.has(l.from) && l.number > 1 && l.number < doc.lines && doc.line(l.number - 1).text.trim()) addLine(l.from, "md-gap");
+      if (l.to >= to || l.number >= doc.lines) break;
+    }
   }
 
   for (const [pos, { depth, first, indent }] of lists) {

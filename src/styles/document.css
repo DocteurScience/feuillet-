@@ -1,31 +1,32 @@
-:root { --text: #26292b; --muted: #62676a; --line: #dddad1; --accent: #1f6a70; --code: #f4f2ec; }
-html { font: 16px/1.65 system-ui, "Cantarell", "Ubuntu", "Noto Sans", sans-serif; color: var(--text); background: #fff; }
+:root { --text: #1d2027; --muted: #5a606c; --line: #dde2ec; --accent: #1a5fd0; --code: #f1f4fa; --body: system-ui, "Cantarell", "Ubuntu", "Noto Sans", sans-serif; }
+html { font: 16px/1.65 var(--body); color: var(--text); background: #fff; }
 body { margin: 0; }
-main { max-width: 800px; margin: 0 auto; padding: 40px 24px; overflow-wrap: break-word; }
-h1, h2, h3, h4, h5, h6 { line-height: 1.3; margin: 1.5em 0 .5em; }
+main { max-width: 720px; margin: 0 auto; padding: 40px 24px; overflow-wrap: break-word; }
+h1, h2, h3, h4, h5, h6 { line-height: 1.3; margin: 1.4em 0 .45em; font-weight: 650; letter-spacing: -.018em; }
 h1 { font-size: 1.9em; } h2 { font-size: 1.5em; } h3 { font-size: 1.25em; } h4 { font-size: 1.1em; } h5, h6 { font-size: 1em; }
 main > :first-child { margin-top: 0; }
 p, ul, ol, blockquote, pre, table, figure, nav { margin: 0 0 1em; }
 li > ul, li > ol { margin-bottom: 0; }
 a { color: var(--accent); }
-img { max-width: 100%; }
-blockquote { margin-inline: 0; padding-inline-start: 1em; border-inline-start: 3px solid var(--line); color: var(--muted); }
+img { max-width: 100%; border-radius: 14px; }
+blockquote { margin-inline: 0; padding: 10px 18px; background: var(--code); border-radius: 14px; color: var(--muted); }
+blockquote > :last-child { margin-bottom: 0; }
 hr { border: 0; border-top: 2px solid var(--line); margin: 2em 0; }
 code, pre { font-family: "JetBrains Mono", "Source Code Pro", "Ubuntu Mono", "DejaVu Sans Mono", monospace; font-size: .88em; }
 code { background: var(--code); border-radius: 4px; padding: .12em .3em; }
-pre { background: var(--code); border-radius: 7px; padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
+pre { background: var(--code); border-radius: 14px; padding: 13px 18px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
 pre code { padding: 0; background: none; font-size: 1em; }
-table { border-collapse: collapse; width: 100%; }
-th, td { border: 1px solid var(--line); padding: 6px 12px; text-align: start; }
-th { background: var(--code); }
-mark { background: #fbe59a; }
+table { border-collapse: separate; border-spacing: 0; width: 100%; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-variant-numeric: tabular-nums; }
+th, td { border-top: 1px solid var(--line); padding: 8px 16px; text-align: start; }
+th { border-top: 0; background: var(--code); font-weight: 650; }
+mark { background: #fff0a0; }
 .contains-task-list { list-style: none; padding-inline-start: 1.2em; }
-.diagram { text-align: center; } .diagram svg { max-width: 100%; height: auto; }
+.diagram { text-align: center; } .diagram .node rect { rx: 12px; ry: 12px; } .diagram svg { max-width: 100%; height: auto; }
 .toc a { display: block; text-decoration: none; }
 .toc .l2 { padding-inline-start: 1.4em; } .toc .l3 { padding-inline-start: 2.8em; } .toc .l4, .toc .l5, .toc .l6 { padding-inline-start: 4.2em; }
 .footnotes { font-size: .9em; color: var(--muted); } .footnotes-sep { margin-top: 3em; }
-.tok-keyword, .tok-operatorKeyword, .tok-modifier { color: #8a3b7f; } .tok-string, .tok-string2 { color: #3f7031; } .tok-number, .tok-bool, .tok-atom, .tok-literal { color: #a65313; }
-.tok-comment { color: #7b7f78; font-style: italic; } .tok-definition, .tok-propertyName, .tok-macroName, .tok-labelName { color: #1d5f9e; } .tok-typeName, .tok-className, .tok-namespace { color: #1f6a70; }
+.tok-keyword, .tok-operatorKeyword, .tok-modifier { color: #8a2f86; } .tok-string, .tok-string2 { color: #2f6f3d; } .tok-number, .tok-bool, .tok-atom, .tok-literal { color: #a4470f; }
+.tok-comment { color: #737373; font-style: italic; } .tok-definition, .tok-propertyName, .tok-macroName, .tok-labelName { color: #1a5fb4; } .tok-typeName, .tok-className, .tok-namespace { color: #1d6c78; }
 @media print {
   html { font-size: 11pt; }
   main { max-width: none; padding: 0; }

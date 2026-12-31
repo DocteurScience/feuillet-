@@ -1,22 +1,32 @@
-/* Couleurs. Un thème = un bloc de variables ; custom.css (dossier de réglages) peut les remplacer. */
+/* Couleurs : un fond teinté (ground), des cartes (bg, panel), des éléments actifs (tonal) et un accent.
+   Un thème = un bloc de variables ; custom.css (dossier de réglages) peut les remplacer. */
 :root, [data-theme="paper"] {
   color-scheme: light;
-  --bg: #fdfcf9; --text: #26292b; --muted: #6d7275; --faint: #a3a7a6; --line: #e2dfd6;
-  --panel: #f4f2ec; --hover: #e9e6dc; --accent: #1f6a70; --accent-text: #ffffff; --danger: #b13a24;
-  --code-bg: #f3f1ea; --mark: #fbe59a; --selection: #cfe3e2; --shadow: 0 8px 28px rgb(40 38 30 / .16);
-  --k: #8a3b7f; --s: #3f7031; --n: #a65313; --c: #7b7f78; --f: #1d5f9e; --t: #1f6a70;
+  --ground: #e9edf6; --bg: #ffffff; --panel: #f7f9fd; --raised: #ffffff; --hover: #e1e7f3; --tonal: #d3e2ff; --on-tonal: #0b3478;
+  --text: #1d2027; --muted: #5a606c; --faint: #868c99; --line: #dde2ec;
+  --accent: #1a5fd0; --accent-text: #ffffff; --danger: #b3261e;
+  --code-bg: #f1f4fa; --mark: #fff0a0; --selection: #cfe0fb; --shadow: 0 1px 3px rgb(20 35 70 / .16), 0 10px 34px rgb(20 35 70 / .2);
+  --k: #8a2f86; --s: #2f6f3d; --n: #a4470f; --c: #737373; --f: #1a5fb4; --t: #1d6c78;
+  --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 [data-theme="sepia"] {
-  --bg: #f6eddb; --text: #42352a; --muted: #7a6854; --faint: #ad9b82; --line: #e0d2b8;
-  --panel: #eee2cb; --hover: #e4d5b8; --accent: #8c4a1f; --code-bg: #eee2cb; --mark: #f5d67b; --selection: #e2cda5;
+  --ground: #eadfc8; --bg: #fbf5e8; --panel: #f6eddb; --raised: #fbf5e8; --hover: #e6d9bd; --tonal: #f0cfa6; --on-tonal: #5a2c0d;
+  --text: #3d3128; --muted: #6d5945; --faint: #97846b; --line: #e5d8bf;
+  --accent: #8c4a1f; --code-bg: #f3e9d5; --mark: #f5d67b; --selection: #e4d0a8; --shadow: 0 10px 32px rgb(80 55 25 / .2);
 }
 [data-theme="night"] {
   color-scheme: dark;
-  --bg: #1d2123; --text: #d9d8d2; --muted: #9a9f9f; --faint: #676d6e; --line: #343a3c;
-  --panel: #171a1c; --hover: #2a3032; --accent: #6fbdc0; --accent-text: #12201f; --danger: #ef8a74;
-  --code-bg: #262b2d; --mark: #6a5a1c; --selection: #2f4d50; --shadow: 0 8px 28px rgb(0 0 0 / .5);
-  --k: #d499cb; --s: #a3c98f; --n: #e0a871; --c: #858b8a; --f: #8db9e6; --t: #7fc4c6;
+  --ground: #101216; --bg: #1c1f25; --panel: #191c21; --raised: #272b33; --hover: #2c313b; --tonal: #2b4672; --on-tonal: #d8e5ff;
+  --text: #e0e3ea; --muted: #a2a8b5; --faint: #7a818f; --line: #353a45;
+  --accent: #7fb0ff; --accent-text: #181818; --danger: #ff8d85;
+  --code-bg: #262a32; --mark: #66591c; --selection: #30476d; --shadow: 0 10px 32px rgb(0 0 0 / .5);
+  --k: #d9a0d5; --s: #9fd0a4; --n: #eab07f; --c: #929292; --f: #92bdf5; --t: #82c9d2;
+  --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23181818' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
-:root { --ui: system-ui, "Cantarell", "Ubuntu", "Noto Sans", sans-serif; --mono: "JetBrains Mono", "Cascadia Code", "Source Code Pro", "Ubuntu Mono", "DejaVu Sans Mono", monospace; --body: var(--ui); }
-[data-font="serif"] { --body: "Source Serif 4", "Noto Serif", "Libertinus Serif", "DejaVu Serif", Georgia, serif; }
+:root {
+  --sans: "Inter Variable", system-ui, "Cantarell", "Ubuntu", "Noto Sans", sans-serif;
+  --ui: var(--sans); --body: var(--sans);
+  --mono: "JetBrains Mono Variable", "Source Code Pro", "Ubuntu Mono", "DejaVu Sans Mono", monospace;
+}
+[data-font="serif"] { --body: "Literata Variable", "Noto Serif", "DejaVu Serif", Georgia, serif; }
 [data-font="mono"] { --body: var(--mono); }
