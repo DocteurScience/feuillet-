@@ -18,18 +18,21 @@ async function fontUrl(url: string): Promise<string> {
   });
 }
 
-const literata = import.meta.glob<string>("/node_modules/@fontsource-variable/literata/files/literata-latin*-wght-*.woff2", { query: "?url", import: "default" });
+const textFonts = import.meta.glob<string>(["/node_modules/@fontsource-variable/inter/files/inter-latin*-wght-*.woff2", "/node_modules/@fontsource-variable/literata/files/literata-latin*-wght-*.woff2"], { query: "?url", import: "default" });
 
-/** Avec la police à empattements, le document exporté emporte Literata pour garder l'aspect de l'éditeur. */
+/** Le document exporté emporte sa police de texte, pour garder l'aspect de l'éditeur. */
 async function bodyCss(html: string): Promise<string> {
-  if (document.documentElement.dataset.font !== "serif") return "";
+  const font = document.documentElement.dataset.font;
+  if (font === "mono") return "";
+  const [family, file, fallback] = font === "serif" ? ["Literata", "/literata-", '"Noto Serif", "DejaVu Serif", Georgia, serif'] : ["Inter", "/inter-", 'system-ui, "Cantarell", "Noto Sans", sans-serif'];
   let css = "";
-  for (const [path, load] of Object.entries(literata)) {
+  for (const [path, load] of Object.entries(textFonts)) {
+    if (!path.includes(file)) continue;
     const ext = path.includes("latin-ext"), italic = path.includes("italic");
     if (ext && !/[\u0100-\u0151\u0154-\u024F\u1E00-\u1EFF]/.test(html)) continue;
-    css += `@font-face { font-family: "Literata"; font-style: ${italic ? "italic" : "normal"}; font-weight: 200 900; src: url(${await fontUrl(await load())}) format("woff2");${ext ? " unicode-range: U+0100-0151, U+0154-024F, U+1E00-1EFF;" : ""} }\n`;
+    css += `@font-face { font-family: "${family}"; font-style: ${italic ? "italic" : "normal"}; font-weight: 200 900; src: url(${await fontUrl(await load())}) format("woff2");${ext ? " unicode-range: U+0100-0151, U+0154-024F, U+1E00-1EFF;" : ""} }\n`;
   }
-  return `${css}:root { --body: "Literata", "Noto Serif", "DejaVu Serif", Georgia, serif; }`;
+  return `${css}:root { --body: "${family}", ${fallback}; }`;
 }
 
 async function mathCss(html: string): Promise<string> {

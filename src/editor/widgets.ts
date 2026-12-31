@@ -91,7 +91,7 @@ let mermaidQueue: Promise<unknown> = Promise.resolve();
 export function renderMermaid(code: string, dark = isDark()): Promise<string> {
   const job = mermaidQueue.then(async () => {
     const mermaid = await (mermaidLoad ??= import("mermaid").then((m) => m.default));
-    const [fill, border, line, text, back] = dark ? ["#262840", "#a9b0ff", "#9a9cb4", "#dcddea", "#181926"] : ["#f1f2f9", "#3d3fae", "#626678", "#20222e", "#ffffff"];
+    const [fill, border, line, text, back] = dark ? ["#282828", "#7c7c7c", "#a0a0a0", "#dedede", "#1e1e1e"] : ["#f6f6f6", "#8e8e8e", "#666666", "#222222", "#ffffff"];
     const themeVariables = { darkMode: dark, background: back, primaryColor: fill, primaryBorderColor: border, primaryTextColor: text, lineColor: line, textColor: text, edgeLabelBackground: back };
     mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "base", themeVariables, suppressErrorRendering: true, fontFamily: "sans-serif" });
     return (await mermaid.render(`mermaid-${++mermaidSeq}`, code)).svg;

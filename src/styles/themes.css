@@ -1,30 +1,27 @@
-/* Couleurs : un cahier, son encre et sa marge rouge.
+/* Couleurs : des gris neutres et un accent.
    Un thème = un bloc de variables ; custom.css (dossier de réglages) peut les remplacer. */
 :root, [data-theme="paper"] {
   color-scheme: light;
-  --bg: #ffffff; --text: #20222e; --muted: #626678; --faint: #8b8fa5; --line: #dfe1ec;
-  --panel: #f1f2f9; --hover: #e2e4f3; --raised: #ffffff; --accent: #3d3fae; --accent-text: #ffffff; --danger: #b3263a;
-  --heading: #2c2e8c; --margin: #ee9aa3;
-  --code-bg: #f4f5fb; --mark: #ffe98f; --selection: #d5d8f6; --shadow: 0 10px 32px rgb(32 34 80 / .18);
-  --k: #8a2f86; --s: #2f6f3d; --n: #a4470f; --c: #73778c; --f: #1f5fa8; --t: #1d6c78;
+  --bg: #ffffff; --text: #222222; --muted: #666666; --faint: #8e8e8e; --line: #e3e3e3;
+  --panel: #f6f6f6; --hover: #e9e9e9; --accent: #1a5fd0; --accent-text: #ffffff; --danger: #b3261e;
+  --code-bg: #f6f6f6; --mark: #fff0a0; --selection: #cfe0fb; --shadow: 0 10px 32px rgb(0 0 0 / .16);
+  --k: #8a2f86; --s: #2f6f3d; --n: #a4470f; --c: #737373; --f: #1a5fb4; --t: #1d6c78;
   --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 [data-theme="sepia"] {
   --bg: #f8f0e0; --text: #3d3128; --muted: #735f4b; --faint: #9c8a72; --line: #e1d3b9;
-  --panel: #eee3cc; --hover: #e3d5b8; --raised: #f8f0e0; --accent: #7a3f1c; --heading: #63301a; --margin: #dc8f80;
-  --code-bg: #f0e6d0; --mark: #f5d67b; --selection: #e4d0a8; --shadow: 0 10px 32px rgb(80 55 25 / .2);
+  --panel: #f0e6d0; --hover: #e3d5b8; --accent: #8c4a1f; --code-bg: #f0e6d0; --mark: #f5d67b; --selection: #e4d0a8; --shadow: 0 10px 32px rgb(80 55 25 / .2);
 }
 [data-theme="night"] {
   color-scheme: dark;
-  --bg: #181926; --text: #dcddea; --muted: #9a9cb4; --faint: #74779a; --line: #33354c;
-  --panel: #12131d; --hover: #262840; --raised: #262840; --accent: #a9b0ff; --accent-text: #181926; --danger: #ff8d92;
-  --heading: #c3c8ff; --margin: #8c4a57;
-  --code-bg: #202233; --mark: #665a1e; --selection: #363a68; --shadow: 0 10px 32px rgb(0 0 0 / .55);
-  --k: #dc9fd8; --s: #9fd0a4; --n: #eab07f; --c: #8b8ea8; --f: #92bdf5; --t: #82c9d2;
-  --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23181926' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --bg: #1e1e1e; --text: #dedede; --muted: #a0a0a0; --faint: #7c7c7c; --line: #383838;
+  --panel: #262626; --hover: #363636; --accent: #7fb0ff; --accent-text: #181818; --danger: #ff8d85;
+  --code-bg: #282828; --mark: #66591c; --selection: #30476d; --shadow: 0 10px 32px rgb(0 0 0 / .5);
+  --k: #d9a0d5; --s: #9fd0a4; --n: #eab07f; --c: #929292; --f: #92bdf5; --t: #82c9d2;
+  --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23181818' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 :root {
-  --sans: "Hanken Grotesk Variable", system-ui, "Cantarell", "Ubuntu", "Noto Sans", sans-serif;
+  --sans: "Inter Variable", system-ui, "Cantarell", "Ubuntu", "Noto Sans", sans-serif;
   --ui: var(--sans); --body: var(--sans);
   --mono: "JetBrains Mono Variable", "Source Code Pro", "Ubuntu Mono", "DejaVu Sans Mono", monospace;
 }

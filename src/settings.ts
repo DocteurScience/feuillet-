@@ -16,7 +16,7 @@ export interface Settings {
   recent: string[];
 }
 export const defaults: Settings = {
-  language: "system", theme: "system", font: "serif", fontSize: 17, width: 700,
+  language: "system", theme: "system", font: "sans", fontSize: 17, width: 720,
   sidebar: false, sidebarTab: "outline", statusbar: true, focus: false, typewriter: false,
   spellcheck: true, autosave: false, folder: null, recent: [],
 };

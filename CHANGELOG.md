@@ -2,8 +2,8 @@
 
 ## À venir
 
-- Nouvelle apparence « cahier » : page blanche, encre violette, marge rouge, dans les trois thèmes et dans l'export.
-- Polices Literata, Hanken Grotesk et JetBrains Mono fournies avec l'application (licence OFL).
+- Nouvelle apparence épurée : gris neutres et accent bleu, dans l'interface, les thèmes et l'export.
+- Polices Inter, Literata et JetBrains Mono fournies avec l'application (licence OFL).
 - Les `#` d'un titre s'affichent dans la marge : le titre ne bouge plus quand le curseur y entre.
 - Espacement plus régulier entre les blocs, nouvelle icône.
 

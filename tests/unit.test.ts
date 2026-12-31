@@ -96,6 +96,6 @@ describe("chemins et réglages", () => {
   });
   it("ignore des réglages abîmés", () => {
     const s = merge({ theme: "rose", fontSize: 900, recent: ["/a", 3], width: "x" } as never);
-    expect([s.theme, s.fontSize, s.recent, s.width]).toEqual(["system", 32, ["/a"], 700]);
+    expect([s.theme, s.fontSize, s.recent, s.width]).toEqual(["system", 32, ["/a"], 720]);
   });
 });
