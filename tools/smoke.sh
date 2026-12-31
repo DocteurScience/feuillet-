@@ -11,9 +11,14 @@ trap 'kill $pid 2>/dev/null || true' EXIT
 for _ in $(seq 60); do
   # Le titre est posé par l'interface une fois le fichier lu.
   if xdotool search --name 'essai-feuillet.md — Feuillet' >/dev/null 2>&1; then
-    sleep 3
+    sleep 4
     import -window root "$shot"
-    echo "Fenêtre ouverte avec le document."
+    # Copie réduite dans le journal, lisible sans télécharger l'artefact.
+    echo "CAPTURE $(convert "$shot" -resize 50% -colors 32 png8:- | base64 -w0)"
+    # Une page restée blanche n'a que quelques couleurs.
+    colors=$(identify -format %k "$shot")
+    echo "Fenêtre ouverte avec le document ($colors couleurs)."
+    [ "$colors" -gt 60 ] || { echo "L'interface n'est pas affichée."; exit 1; }
     exit 0
   fi
   kill -0 $pid 2>/dev/null || { echo "L'application s'est arrêtée."; exit 1; }
