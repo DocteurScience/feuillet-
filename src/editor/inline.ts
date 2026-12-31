@@ -167,6 +167,10 @@ function build(view: EditorView): DecorationSet {
           case "Blockquote": {
             const depth = Math.min(3, count(ref.node, "Blockquote"));
             eachLine(from, to, (l) => addLine(l, `md-quote md-quote${depth}`));
+            if (depth === 1) {
+              if (from >= range.from) addLine(doc.lineAt(from).from, "md-quote-first");
+              if (to <= range.to) addLine(doc.lineAt(to).from, "md-quote-last");
+            }
             return;
           }
           case "QuoteMark":

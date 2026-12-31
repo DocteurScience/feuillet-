@@ -6,7 +6,7 @@ import { basename, dirname } from "../paths";
 import { ask, el, prompt, toast } from "./dialogs";
 import { contextMenu } from "./menu";
 
-const ROW = 28;
+const ROW = 34;
 
 export interface SidebarHost {
   openFile(path: string): void;

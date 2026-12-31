@@ -1,4 +1,4 @@
-:root { --text: #222222; --muted: #666666; --line: #e3e3e3; --accent: #1a5fd0; --code: #f6f6f6; --body: system-ui, "Cantarell", "Ubuntu", "Noto Sans", sans-serif; }
+:root { --text: #1d2027; --muted: #5a606c; --line: #dde2ec; --accent: #1a5fd0; --code: #f1f4fa; --body: system-ui, "Cantarell", "Ubuntu", "Noto Sans", sans-serif; }
 html { font: 16px/1.65 var(--body); color: var(--text); background: #fff; }
 body { margin: 0; }
 main { max-width: 720px; margin: 0 auto; padding: 40px 24px; overflow-wrap: break-word; }
@@ -8,19 +8,20 @@ main > :first-child { margin-top: 0; }
 p, ul, ol, blockquote, pre, table, figure, nav { margin: 0 0 1em; }
 li > ul, li > ol { margin-bottom: 0; }
 a { color: var(--accent); }
-img { max-width: 100%; }
-blockquote { margin-inline: 0; padding-inline-start: 1em; border-inline-start: 3px solid var(--line); color: var(--muted); }
+img { max-width: 100%; border-radius: 14px; }
+blockquote { margin-inline: 0; padding: 10px 18px; background: var(--code); border-radius: 14px; color: var(--muted); }
+blockquote > :last-child { margin-bottom: 0; }
 hr { border: 0; border-top: 2px solid var(--line); margin: 2em 0; }
 code, pre { font-family: "JetBrains Mono", "Source Code Pro", "Ubuntu Mono", "DejaVu Sans Mono", monospace; font-size: .88em; }
 code { background: var(--code); border-radius: 4px; padding: .12em .3em; }
-pre { background: var(--code); border-radius: 7px; padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
+pre { background: var(--code); border-radius: 14px; padding: 13px 18px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
 pre code { padding: 0; background: none; font-size: 1em; }
-table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
-th, td { border: 1px solid var(--line); padding: 7px 12px; text-align: start; }
-th { background: var(--code); font-weight: 650; }
+table { border-collapse: separate; border-spacing: 0; width: 100%; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-variant-numeric: tabular-nums; }
+th, td { border-top: 1px solid var(--line); padding: 8px 16px; text-align: start; }
+th { border-top: 0; background: var(--code); font-weight: 650; }
 mark { background: #fff0a0; }
 .contains-task-list { list-style: none; padding-inline-start: 1.2em; }
-.diagram { text-align: center; } .diagram svg { max-width: 100%; height: auto; }
+.diagram { text-align: center; } .diagram .node rect { rx: 12px; ry: 12px; } .diagram svg { max-width: 100%; height: auto; }
 .toc a { display: block; text-decoration: none; }
 .toc .l2 { padding-inline-start: 1.4em; } .toc .l3 { padding-inline-start: 2.8em; } .toc .l4, .toc .l5, .toc .l6 { padding-inline-start: 4.2em; }
 .footnotes { font-size: .9em; color: var(--muted); } .footnotes-sep { margin-top: 3em; }
