@@ -1,0 +1,52 @@
+name: Snap
+
+# Construit Feuillet-<version>.snap, l'installe et vérifie qu'il ouvre un document.
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  snap:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - name: Snapcraft and LXD
+        run: |
+          sudo snap install snapcraft --classic
+          sudo snap install lxd || sudo snap refresh lxd
+          sudo lxd init --auto
+          # Docker sur la machine bloque sinon le réseau des conteneurs LXD.
+          sudo iptables -P FORWARD ACCEPT
+          sudo ip6tables -P FORWARD ACCEPT || true
+      - name: Build
+        run: |
+          sudo snapcraft pack --use-lxd --verbosity=verbose || { sudo sh -c 'tail -n 150 /root/.local/state/snapcraft/log/*.log'; exit 1; }
+          version=$(node -p "require('./package.json').version")
+          sudo mv feuillet_*.snap "Feuillet-$version.snap"
+          sudo chown "$USER" "Feuillet-$version.snap"
+          ls -lh ./*.snap
+      - name: Launch
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb xdotool imagemagick dbus-x11
+          sudo snap install --dangerous ./Feuillet-*.snap
+          snap connections feuillet
+          mkdir -p "$HOME/xdg" && chmod 700 "$HOME/xdg"
+          xvfb-run -a -s "-screen 0 1280x900x24" dbus-run-session tools/smoke.sh "$PWD/snap.png" snap run feuillet || { sudo journalctl -n 80 --no-pager | grep -i 'feuillet\|apparmor' || true; exit 1; }
+      - uses: actions/upload-artifact@v7
+        with:
+          path: "Feuillet-*.snap"
+          archive: false
+          retention-days: 30
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: snap-capture
+          path: snap.png
+          if-no-files-found: ignore
+          retention-days: 7

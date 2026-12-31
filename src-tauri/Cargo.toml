@@ -1,0 +1,32 @@
+[package]
+name = "feuillet"
+version = "0.1.0"
+description = "Éditeur Markdown pour Linux, mis en forme pendant la frappe"
+authors = ["DocteurScience"]
+license = "GPL-3.0-or-later"
+repository = "https://github.com/DocteurScience/feuillet-"
+edition = "2024"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+percent-encoding = "2"
+gtk = "0.19"
+webkit2gtk = { version = "3", features = ["v2_40"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
+
+[lib]
+name = "feuillet_lib"

@@ -1,0 +1,15 @@
+{
+  "identifier": "default",
+  "description": "Ce que l'interface peut demander à la fenêtre ; le reste passe par les commandes de src/.",
+  "windows": ["*"],
+  "permissions": [
+    "core:event:default",
+    "core:window:allow-close",
+    "core:window:allow-destroy",
+    "core:window:allow-set-title",
+    "core:window:allow-set-fullscreen",
+    "core:window:allow-is-fullscreen",
+    "core:window:allow-set-focus",
+    "core:window:allow-show"
+  ]
+}

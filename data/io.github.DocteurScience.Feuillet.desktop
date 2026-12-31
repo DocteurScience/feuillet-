@@ -1,0 +1,16 @@
+[Desktop Entry]
+Name=Feuillet
+GenericName=Markdown Editor
+GenericName[fr]=Éditeur Markdown
+Comment=Write Markdown and see it formatted as you type
+Comment[fr]=Écrire en Markdown, mis en forme pendant la frappe
+Exec=feuillet %F
+Icon=io.github.DocteurScience.Feuillet
+Terminal=false
+Type=Application
+Categories=Office;TextEditor;
+Keywords=Markdown;Text;Editor;Notes;
+Keywords[fr]=Markdown;Texte;Éditeur;Notes;
+MimeType=text/markdown;text/x-markdown;
+StartupNotify=true
+StartupWMClass=feuillet
