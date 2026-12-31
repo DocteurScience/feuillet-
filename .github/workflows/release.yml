@@ -1,0 +1,48 @@
+name: Release
+
+# Publie une version : Actions → Release → Run workflow avec un tag comme v0.1.0, ou en poussant ce tag.
+# Les notes viennent de la section « ## <version> » de CHANGELOG.md. Un paquet qui n'a pas pu être
+# construit n'empêche pas la publication : relancer le workflow l'ajoutera.
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag de la version, par exemple v0.1.0 (créé sur ce commit s'il n'existe pas)
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  flatpak:
+    uses: ./.github/workflows/flatpak.yml
+  snap:
+    uses: ./.github/workflows/snap.yml
+  publish:
+    needs: [flatpak, snap]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: '{*.flatpak,*.snap}'
+          path: packages
+          merge-multiple: true
+      - name: Create or update the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          set -eu
+          version="${TAG#v}"
+          test "$version" = "$(node -p "require('./package.json').version")" || { echo "package.json n'est pas en version $version"; exit 1; }
+          awk -v head="## $version" '$0 == head { on = 1; next } on && /^## / { exit } on { print }' CHANGELOG.md > notes.md
+          test -s notes.md || { echo "Pas de notes pour $version dans CHANGELOG.md"; exit 1; }
+          gh release view "$TAG" >/dev/null 2>&1 \
+            && gh release edit "$TAG" --title "Feuillet $version" --notes-file notes.md \
+            || gh release create "$TAG" --title "Feuillet $version" --notes-file notes.md --target "$GITHUB_SHA"
+          ls packages/* && gh release upload "$TAG" packages/* --clobber

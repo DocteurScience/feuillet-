@@ -1,0 +1,65 @@
+# Snap de Feuillet, construit par la CI à chaque envoi sur main. À la main :
+#   sudo snap install snapcraft --classic
+#   snapcraft pack --use-lxd
+#   sudo snap install --dangerous ./feuillet_*.snap
+name: feuillet
+title: Feuillet
+base: core26
+version: '0.1.0'
+summary: Write Markdown and see it formatted as you type
+description: |
+  Feuillet shows your Markdown formatted right where you write it: no separate
+  preview, and no symbols in the way. Your files stay plain Markdown.
+
+  Tables edited in place, task lists, images, highlighted code, math, Mermaid
+  diagrams, outline, folder tree, focus mode, and export to PDF and HTML.
+
+  Éditeur Markdown mis en forme pendant la frappe, en français et en anglais.
+license: GPL-3.0-or-later
+grade: stable
+confinement: strict
+source-code: https://github.com/DocteurScience/feuillet-
+issues: https://github.com/DocteurScience/feuillet-/issues
+website: https://github.com/DocteurScience/feuillet-
+contact: https://github.com/DocteurScience/feuillet-/issues
+compression: lzo
+
+apps:
+  feuillet:
+    command: usr/bin/feuillet
+    # Apporte GTK et WebKit (webkit2gtk-4.1).
+    extensions: [gnome]
+    desktop: usr/share/applications/io.github.DocteurScience.Feuillet.desktop
+    common-id: io.github.DocteurScience.Feuillet
+    plugs:
+      - home
+      - removable-media
+      - network           # images distantes
+      - cups              # impression
+
+parts:
+  feuillet:
+    plugin: nil
+    source: .
+    build-snaps:
+      - node/22/stable
+    build-packages:
+      - build-essential
+      - pkg-config
+      - curl
+      - ca-certificates
+      - libwebkit2gtk-4.1-dev
+      - libgtk-3-dev
+    stage-packages:
+      - hunspell-en-us
+      - hunspell-fr
+    override-build: |
+      set -eu
+      curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+      . "$HOME/.cargo/env"
+      npm ci
+      npm run build
+      cargo build --release --locked --manifest-path src-tauri/Cargo.toml --features tauri/custom-protocol
+      tools/install.sh "$CRAFT_PART_INSTALL/usr"
+      sed -i "s|^Icon=.*|Icon=\${SNAP}/usr/share/icons/hicolor/512x512/apps/io.github.DocteurScience.Feuillet.png|" \
+        "$CRAFT_PART_INSTALL/usr/share/applications/io.github.DocteurScience.Feuillet.desktop"

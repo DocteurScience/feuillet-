@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.DocteurScience.Feuillet</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name translate="no">Feuillet</name>
+  <summary>Write Markdown and see it formatted as you type</summary>
+  <summary xml:lang="fr">Écrire en Markdown, mis en forme pendant la frappe</summary>
+  <description>
+    <p>Feuillet shows your Markdown formatted right where you write it: no separate preview, and no symbols in the way. Your files stay plain Markdown and are never reformatted.</p>
+    <p xml:lang="fr">Feuillet met en forme ton Markdown à l'endroit même où tu l'écris : pas d'aperçu séparé, pas de symboles qui gênent. Tes fichiers restent du Markdown ordinaire et ne sont jamais reformatés.</p>
+    <ul>
+      <li>Tables edited in place, task lists, footnotes and images</li>
+      <li xml:lang="fr">Tableaux modifiables sur place, listes de tâches, notes et images</li>
+      <li>Highlighted code, math and Mermaid diagrams</li>
+      <li xml:lang="fr">Code coloré, formules et diagrammes Mermaid</li>
+      <li>Outline, folder tree, focus and typewriter modes</li>
+      <li xml:lang="fr">Plan, arborescence, modes concentration et machine à écrire</li>
+      <li>PDF and HTML export</li>
+      <li xml:lang="fr">Export en PDF et en HTML</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.DocteurScience.Feuillet.desktop</launchable>
+  <url type="homepage">https://github.com/DocteurScience/feuillet-</url>
+  <url type="bugtracker">https://github.com/DocteurScience/feuillet-/issues</url>
+  <url type="vcs-browser">https://github.com/DocteurScience/feuillet-</url>
+  <developer id="io.github.docteurscience">
+    <name translate="no">DocteurScience</name>
+  </developer>
+  <provides>
+    <binary>feuillet</binary>
+    <mediatype>text/markdown</mediatype>
+  </provides>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-31">
+      <description>
+        <p>First version.</p>
+        <p xml:lang="fr">Première version.</p>
+      </description>
+    </release>
+  </releases>
+</component>

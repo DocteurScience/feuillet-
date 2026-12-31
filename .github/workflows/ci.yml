@@ -1,0 +1,61 @@
+name: CI
+
+# Essais (unitaires, Rust et application réelle), puis construction et lancement du snap.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - name: System packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libwebkit2gtk-4.1-dev libgtk-3-dev webkit2gtk-driver xvfb dbus-x11 desktop-file-utils appstream
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            src-tauri/target
+          key: cargo-${{ hashFiles('src-tauri/Cargo.lock') }}
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: Rust
+        run: |
+          npm run build -- --mode e2e
+          cd src-tauri
+          cargo test --locked
+          cargo build --locked --features tauri/custom-protocol
+      - name: Application réelle
+        run: xvfb-run -a -s "-screen 0 1280x900x24" dbus-run-session npm run test:e2e
+      - name: Fiches de l'application
+        run: |
+          desktop-file-validate data/*.desktop
+          appstreamcli validate --no-net data/*.metainfo.xml
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: captures
+          path: tests/e2e/out
+          retention-days: 7
+
+  snap:
+    uses: ./.github/workflows/snap.yml

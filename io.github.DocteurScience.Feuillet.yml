@@ -1,0 +1,57 @@
+# Manifeste Flatpak de Feuillet. L'interface (dist/) et la liste des crates sont préparées avant :
+#   npm ci && npm run build
+#   python3 flatpak-cargo-generator.py src-tauri/Cargo.lock -o cargo-sources.json
+#   flatpak-builder --user --install --force-clean build-dir io.github.DocteurScience.Feuillet.yml
+# Le workflow .github/workflows/flatpak.yml fait tout cela.
+id: io.github.DocteurScience.Feuillet
+runtime: org.gnome.Platform
+runtime-version: '50'
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: feuillet
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  # Images distantes affichées dans les documents.
+  - --share=network
+  # Un document renvoie à des images et à des fichiers voisins, et le panneau latéral parcourt
+  # un dossier : le portail, qui ne donne qu'un fichier à la fois, ne suffit pas.
+  - --filesystem=home
+  - --filesystem=/media
+  - --filesystem=/run/media
+  - --filesystem=/mnt
+
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  env:
+    CARGO_HOME: /run/build/feuillet/cargo
+
+modules:
+  # Correcteur d'orthographe : le runtime n'apporte que l'anglais.
+  - name: hunspell-fr
+    buildsystem: simple
+    build-commands:
+      - install -Dm644 fr_FR/dictionaries/fr.dic /app/share/hunspell/fr_FR.dic
+      - install -Dm644 fr_FR/dictionaries/fr.aff /app/share/hunspell/fr_FR.aff
+    sources:
+      - type: archive
+        url: https://github.com/LibreOffice/dictionaries/archive/32b006a2c22a4ac7e8ed3f03346f7b3d85a970a4.tar.gz
+        sha256: cbd790eca560de5e8ec8bd64117a00dfd0bc06b091c8f52d23e44ea00d3e8461
+
+  - name: feuillet
+    buildsystem: simple
+    build-commands:
+      - cargo --offline build --release --manifest-path src-tauri/Cargo.toml --features tauri/custom-protocol
+      - tools/install.sh /app
+    sources:
+      - type: dir
+        path: .
+        skip:
+          - node_modules
+          - src-tauri/target
+          - .git
+      - cargo-sources.json
